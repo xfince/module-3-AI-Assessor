@@ -26,32 +26,36 @@ async function runUnitTests() {
 
   // Define all test suites with their criterion mapping
   const testSuites = [
-    // Backend Tests
-    { name: 'API Endpoints', file: 'tests/backend/api-endpoints.test.js', criterion: 'criterion_3' },
-    { name: 'Authentication', file: 'tests/backend/auth.test.js', criterion: 'criterion_5' },
-    { name: 'Database', file: 'tests/backend/database.test.js', criterion: 'criterion_4' },
-    { name: 'Middleware', file: 'tests/backend/middleware.test.js', criterion: 'criterion_3' },
-    { name: 'Error Handling', file: 'tests/backend/error-handling.test.js', criterion: 'criterion_3' },
+    // Frontend Tests - Navigation & Forms
+    { name: 'Header & Navigation', file: 'tests/frontend/navigation.test.js', criterion: 'criterion_1' },
+    { name: 'Forms & Inputs', file: 'tests/frontend/forms.test.js', criterion: 'criterion_3' },
+    { name: 'Input Validation', file: 'tests/frontend/input-validation.test.js', criterion: 'criterion_3' },
+    { name: 'Blog Display', file: 'tests/frontend/blog-display.test.js', criterion: 'criterion_5' },
+    { name: 'Chatbot UI', file: 'tests/frontend/chatbot-ui.test.js', criterion: 'criterion_5' },
+    { name: 'API Integration', file: 'tests/frontend/api-integration.test.js', criterion: 'criterion_9' },
+    
+    // Backend Tests - Authentication & API
+    { name: 'Authentication', file: 'tests/backend/auth.test.js', criterion: 'criterion_6' },
+    { name: 'Password Hashing', file: 'tests/security/password-hashing.test.js', criterion: 'criterion_6' },
+    { name: 'JWT Implementation', file: 'tests/backend/jwt.test.js', criterion: 'criterion_6' },
+    { name: 'API Endpoints', file: 'tests/backend/api-endpoints.test.js', criterion: 'criterion_7' },
+    { name: 'Routing', file: 'tests/backend/routing.test.js', criterion: 'criterion_7' },
+    { name: 'HTTP Methods', file: 'tests/backend/http-methods.test.js', criterion: 'criterion_7' },
+    { name: 'Data Validation', file: 'tests/backend/validation.test.js', criterion: 'criterion_8' },
+    { name: 'Error Handling', file: 'tests/backend/error-handling.test.js', criterion: 'criterion_8' },
     
     // Integration Tests
-    { name: 'API Integration', file: 'tests/integration/api-calls.test.js', criterion: 'criterion_6' },
-    { name: 'Data Flow', file: 'tests/integration/data-flow.test.js', criterion: 'criterion_6' },
+    { name: 'API Calls Integration', file: 'tests/integration/api-calls.test.js', criterion: 'criterion_9' },
+    { name: 'Data Flow', file: 'tests/integration/data-flow.test.js', criterion: 'criterion_9' },
     
     // Deployment Tests
-    { name: 'Deployment', file: 'tests/deployment/url-accessibility.test.js', criterion: 'criterion_16' },
+    { name: 'URL Accessibility', file: 'tests/deployment/url-accessibility.test.js', criterion: 'criterion_10' },
+    { name: 'Deployment Functionality', file: 'tests/deployment/functionality.test.js', criterion: 'criterion_10' },
+    { name: 'Environment Config', file: 'tests/deployment/environment-config.test.js', criterion: 'criterion_10' },
     
-    // Performance Tests
-    { name: 'Performance', file: 'tests/performance/load-time.test.js', criterion: 'criterion_14' },
-    
-    // Frontend Tests
-    { name: 'Components', file: 'tests/frontend/components.test.js', criterion: 'criterion_2' },
-    { name: 'Hooks', file: 'tests/frontend/hooks.test.js', criterion: 'criterion_2' },
-    { name: 'Routing', file: 'tests/frontend/routing.test.js', criterion: 'criterion_2' },
-    
-    // System Tests
-    { name: 'Git History', file: 'tests/git/commit-history.test.js', criterion: 'criterion_10' },
-    { name: 'Security', file: 'tests/security/env-variables.test.js', criterion: 'criterion_13' },
-    { name: 'TypeScript & Testing', file: 'tests/typescript/type-checking.test.js', criteria: ['criterion_9', 'criterion_11'] }
+    // Documentation & Git Tests
+    { name: 'Git Commit History', file: 'tests/git/commit-history.test.js', criterion: 'criterion_11' },
+    { name: 'README Completeness', file: 'tests/documentation/readme-completeness.test.js', criterion: 'criterion_11' }
   ];
 
   // Run each test suite

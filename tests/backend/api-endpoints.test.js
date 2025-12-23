@@ -1,489 +1,283 @@
 /**
  * tests/backend/api-endpoints.test.js
- * 
- * Tests for RESTful API endpoints functionality
- * Evaluates: Criterion 3 (Back-End Architecture)
+ * Tests for API Endpoints Implementation (criterion_7)
  */
 
-const request = require('supertest');
-const mongoose = require('mongoose');
+const fs = require('fs');
 const path = require('path');
 
-// Test configuration
-const TEST_TIMEOUT = 30000;
-let app;
-let server;
+describe('API Endpoints Tests', () => {
+  const backendPath = path.join(process.cwd(), 'grading-folder', 'backend');
+  
+  test('Blog/Post routes file exists', () => {
+    const possiblePaths = [
+      path.join(backendPath, 'routes', 'blog.js'),
+      path.join(backendPath, 'routes', 'blogRoutes.js'),
+      path.join(backendPath, 'routes', 'blogs.js'),
+      path.join(backendPath, 'routes', 'post.js'),
+      path.join(backendPath, 'routes', 'postRoutes.js'),
+      path.join(backendPath, 'routes', 'posts.js'),
+      path.join(backendPath, 'src', 'routes', 'blog.js'),
+      path.join(backendPath, 'src', 'routes', 'blogRoutes.js')
+    ];
 
-describe('Backend API Endpoints Tests', () => {
-  let testResults = {
-    criterion_id: 'criterion_3',
-    total_tests: 0,
-    passed: 0,
-    failed: 0,
-    details: []
-  };
+    const exists = possiblePaths.some(p => fs.existsSync(p));
+    expect(exists).toBe(true);
+  });
 
-  // Setup: Try to load the student's app
-  beforeAll(async () => {
-    try {
-      // Try common app entry points (check grading-folder first, then root)
-      const possiblePaths = [
-        path.join(process.cwd(), 'grading-folder', 'backend', 'server.js'),
-        path.join(process.cwd(), 'grading-folder', 'backend', 'app.js'),
-        path.join(process.cwd(), 'grading-folder', 'backend', 'index.js'),
-        path.join(process.cwd(), 'grading-folder', 'server', 'server.js'),
-        path.join(process.cwd(), 'grading-folder', 'server', 'app.js'),
-        path.join(process.cwd(), 'grading-folder', 'server', 'index.js'),
-        path.join(process.cwd(), 'server', 'index.js'),
-        path.join(process.cwd(), 'server', 'server.js'),
-        path.join(process.cwd(), 'server', 'app.js'),
-        path.join(process.cwd(), 'backend', 'index.js'),
-        path.join(process.cwd(), 'backend', 'server.js'),
-        path.join(process.cwd(), 'backend', 'app.js'),
-        path.join(process.cwd(), 'index.js'),
-        path.join(process.cwd(), 'server.js')
+  test('Comment routes file exists', () => {
+    const possiblePaths = [
+      path.join(backendPath, 'routes', 'comment.js'),
+      path.join(backendPath, 'routes', 'commentRoutes.js'),
+      path.join(backendPath, 'routes', 'comments.js'),
+      path.join(backendPath, 'src', 'routes', 'comment.js'),
+      path.join(backendPath, 'src', 'routes', 'commentRoutes.js')
+    ];
+
+    const exists = possiblePaths.some(p => fs.existsSync(p));
+    expect(exists).toBe(true);
+  });
+
+  test('GET endpoint for fetching all blogs exists', () => {
+    const routeFiles = findRouteFiles('blog', 'post');
+    let hasGetAll = false;
+
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const getAllPatterns = [
+        /get\(['"]\/['"].*getAll/i,
+        /get\(['"]\/['"].*findAll/i,
+        /router\.get\(['"]\/['"]/i,
+        /\.get\(['"]\/blogs?['"]/i,
+        /\.get\(['"]\/posts?['"]/i
       ];
-
-      for (const appPath of possiblePaths) {
-        try {
-          const fs = require('fs');
-          if (fs.existsSync(appPath)) {
-            console.log(`🔍 Attempting to load: ${appPath}`);
-            app = require(appPath);
-            // Handle both exported app and server
-            if (app.app) app = app.app;
-            if (app.server) server = app.server;
-            console.log(`✅ Loaded app from: ${appPath}`);
-            break;
-          }
-        } catch (err) {
-          console.warn(`⚠️  Failed to load ${appPath}: ${err.message}`);
-          continue;
-        }
-      }
-
-      if (!app) {
-        console.warn('⚠️  Could not load student app - API tests will be skipped');
-      }
-
-      // Connect to test database
-      if (mongoose.connection.readyState === 0) {
-        await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/test_db');
-      }
-    } catch (error) {
-      console.error('❌ Setup error:', error.message);
-    }
-  }, TEST_TIMEOUT);
-
-  afterAll(async () => {
-    try {
-      // Close server if running
-      if (server && server.close) {
-        await new Promise((resolve) => server.close(resolve));
-      }
       
-      // Clean up test data
-      if (mongoose.connection.readyState === 1) {
-        await mongoose.connection.db.dropDatabase();
-        await mongoose.connection.close();
+      if (getAllPatterns.some(pattern => pattern.test(content))) {
+        hasGetAll = true;
+        break;
       }
-
-      // Output results for grading script
-      console.log(JSON.stringify(testResults, null, 2));
-    } catch (error) {
-      console.error('Cleanup error:', error.message);
     }
-  }, TEST_TIMEOUT);
 
-  // Helper function to record test results
-  const recordTest = (testName, passed, error = null) => {
-    testResults.total_tests++;
-    if (passed) {
-      testResults.passed++;
-    } else {
-      testResults.failed++;
+    expect(hasGetAll).toBe(true);
+  });
+
+  test('GET endpoint for fetching single blog by ID exists', () => {
+    const routeFiles = findRouteFiles('blog', 'post');
+    let hasGetById = false;
+
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const getByIdPatterns = [
+        /get\(['"]\/:\w+['"]/i,
+        /get\(['"]\/:\w+id/i,
+        /router\.get\(['"]\/:\w+/i,
+        /\.get\(['"]\/blogs?\/:\w+/i,
+        /\.get\(['"]\/posts?\/:\w+/i,
+        /getById/i,
+        /findOne/i
+      ];
+      
+      if (getByIdPatterns.some(pattern => pattern.test(content))) {
+        hasGetById = true;
+        break;
+      }
     }
-    testResults.details.push({
-      test: testName,
-      passed,
-      error: error ? error.message : null
-    });
-  };
 
-  describe('RESTful API Structure', () => {
-    test('Server exports an Express app', () => {
-      try {
-        expect(app).toBeDefined();
-        expect(typeof app).toBe('function');
-        recordTest('Server exports Express app', true);
-      } catch (error) {
-        recordTest('Server exports Express app', false, error);
-        throw error;
-      }
-    });
-
-    test('API responds to health check endpoint', async () => {
-      if (!app) {
-        recordTest('Health check endpoint', false, new Error('App not loaded'));
-        return;
-      }
-
-      try {
-        // Try common health check endpoints
-        const endpoints = ['/api/health', '/health', '/api', '/'];
-        let responded = false;
-
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app).get(endpoint);
-            if (response.status < 500) {
-              responded = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(responded).toBe(true);
-        recordTest('Health check endpoint', true);
-      } catch (error) {
-        recordTest('Health check endpoint', false, error);
-        throw error;
-      }
-    });
+    expect(hasGetById).toBe(true);
   });
 
-  describe('CRUD Operations - User/Resource Endpoints', () => {
-    let testResourceId;
-    let authToken;
+  test('POST endpoint for creating blogs exists', () => {
+    const routeFiles = findRouteFiles('blog', 'post');
+    let hasPost = false;
 
-    test('POST endpoint creates new resource', async () => {
-      if (!app) {
-        recordTest('POST creates resource', false, new Error('App not loaded'));
-        return;
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const postPatterns = [
+        /post\(['"]\/['"]/i,
+        /router\.post\(/i,
+        /\.post\(['"]\/blogs?['"]/i,
+        /\.post\(['"]\/posts?['"]/i,
+        /create/i
+      ];
+      
+      if (postPatterns.some(pattern => pattern.test(content))) {
+        hasPost = true;
+        break;
       }
+    }
 
-      try {
-        // Try common POST endpoints
-        const endpoints = [
-          { path: '/api/users', data: { name: 'Test User', email: 'test@example.com', password: 'Test123!' } },
-          { path: '/api/posts', data: { title: 'Test Post', content: 'Test content' } },
-          { path: '/api/items', data: { name: 'Test Item', description: 'Test description' } },
-          { path: '/api/todos', data: { title: 'Test Todo', completed: false } }
-        ];
-
-        let created = false;
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app)
-              .post(endpoint.path)
-              .send(endpoint.data)
-              .set('Content-Type', 'application/json');
-
-            if (response.status === 201 || response.status === 200) {
-              created = true;
-              // Store ID for later tests
-              if (response.body && (response.body.id || response.body._id)) {
-                testResourceId = response.body.id || response.body._id;
-              }
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(created).toBe(true);
-        recordTest('POST creates resource', true);
-      } catch (error) {
-        recordTest('POST creates resource', false, error);
-        throw error;
-      }
-    });
-
-    test('GET endpoint retrieves resources', async () => {
-      if (!app) {
-        recordTest('GET retrieves resources', false, new Error('App not loaded'));
-        return;
-      }
-
-      try {
-        const endpoints = ['/api/users', '/api/posts', '/api/items', '/api/todos'];
-        let retrieved = false;
-
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app).get(endpoint);
-            
-            if (response.status === 200 && response.body) {
-              retrieved = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(retrieved).toBe(true);
-        recordTest('GET retrieves resources', true);
-      } catch (error) {
-        recordTest('GET retrieves resources', false, error);
-        throw error;
-      }
-    });
-
-    test('GET by ID endpoint retrieves single resource', async () => {
-      if (!app || !testResourceId) {
-        recordTest('GET by ID retrieves resource', false, new Error('No resource ID available'));
-        return;
-      }
-
-      try {
-        const endpoints = [
-          `/api/users/${testResourceId}`,
-          `/api/posts/${testResourceId}`,
-          `/api/items/${testResourceId}`
-        ];
-
-        let retrieved = false;
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app).get(endpoint);
-            if (response.status === 200) {
-              retrieved = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(retrieved).toBe(true);
-        recordTest('GET by ID retrieves resource', true);
-      } catch (error) {
-        recordTest('GET by ID retrieves resource', false, error);
-        throw error;
-      }
-    });
-
-    test('PUT/PATCH endpoint updates resource', async () => {
-      if (!app) {
-        recordTest('PUT/PATCH updates resource', false, new Error('App not loaded'));
-        return;
-      }
-
-      try {
-        const testId = testResourceId || '507f1f77bcf86cd799439011'; // Dummy ID
-        const updateEndpoints = [
-          { path: `/api/users/${testId}`, data: { name: 'Updated User' } },
-          { path: `/api/posts/${testId}`, data: { title: 'Updated Post' } },
-          { path: `/api/items/${testId}`, data: { name: 'Updated Item' } }
-        ];
-
-        let updated = false;
-        for (const endpoint of updateEndpoints) {
-          try {
-            // Try PUT
-            let response = await request(app)
-              .put(endpoint.path)
-              .send(endpoint.data)
-              .set('Content-Type', 'application/json');
-
-            if (response.status === 200 || response.status === 404) {
-              updated = true;
-              break;
-            }
-
-            // Try PATCH if PUT didn't work
-            response = await request(app)
-              .patch(endpoint.path)
-              .send(endpoint.data)
-              .set('Content-Type', 'application/json');
-
-            if (response.status === 200 || response.status === 404) {
-              updated = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(updated).toBe(true);
-        recordTest('PUT/PATCH updates resource', true);
-      } catch (error) {
-        recordTest('PUT/PATCH updates resource', false, error);
-        throw error;
-      }
-    });
-
-    test('DELETE endpoint removes resource', async () => {
-      if (!app) {
-        recordTest('DELETE removes resource', false, new Error('App not loaded'));
-        return;
-      }
-
-      try {
-        const testId = testResourceId || '507f1f77bcf86cd799439011';
-        const endpoints = [
-          `/api/users/${testId}`,
-          `/api/posts/${testId}`,
-          `/api/items/${testId}`
-        ];
-
-        let deleted = false;
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app).delete(endpoint);
-            // Accept 200, 204, or 404 (if resource doesn't exist)
-            if ([200, 204, 404].includes(response.status)) {
-              deleted = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(deleted).toBe(true);
-        recordTest('DELETE removes resource', true);
-      } catch (error) {
-        recordTest('DELETE removes resource', false, error);
-        throw error;
-      }
-    });
+    expect(hasPost).toBe(true);
   });
 
-  describe('HTTP Methods & RESTful Conventions', () => {
-    test('API uses appropriate HTTP status codes', async () => {
-      if (!app) {
-        recordTest('Appropriate HTTP status codes', false, new Error('App not loaded'));
-        return;
+  test('PUT/PATCH endpoint for updating blogs exists', () => {
+    const routeFiles = findRouteFiles('blog', 'post');
+    let hasUpdate = false;
+
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const updatePatterns = [
+        /put\(['"]\/:\w+/i,
+        /patch\(['"]\/:\w+/i,
+        /router\.put\(/i,
+        /router\.patch\(/i,
+        /\.put\(['"]\/blogs?\/:\w+/i,
+        /\.patch\(['"]\/blogs?\/:\w+/i,
+        /update/i
+      ];
+      
+      if (updatePatterns.some(pattern => pattern.test(content))) {
+        hasUpdate = true;
+        break;
       }
+    }
 
-      try {
-        let properStatusCodes = true;
-
-        // Test 404 for non-existent resource
-        const response404 = await request(app).get('/api/nonexistent/12345');
-        if (response404.status !== 404) {
-          properStatusCodes = false;
-        }
-
-        // Test 400/422 for invalid POST data
-        try {
-          const response400 = await request(app)
-            .post('/api/users')
-            .send({ invalid: 'data' })
-            .set('Content-Type', 'application/json');
-          
-          // Should return 400-level error for invalid data
-          if (response400.status >= 200 && response400.status < 400) {
-            properStatusCodes = false;
-          }
-        } catch (err) {
-          // It's okay if it errors
-        }
-
-        expect(properStatusCodes).toBe(true);
-        recordTest('Appropriate HTTP status codes', true);
-      } catch (error) {
-        recordTest('Appropriate HTTP status codes', false, error);
-        throw error;
-      }
-    });
-
-    test('API returns JSON responses', async () => {
-      if (!app) {
-        recordTest('JSON responses', false, new Error('App not loaded'));
-        return;
-      }
-
-      try {
-        const endpoints = ['/api/users', '/api/posts', '/api/items', '/api'];
-        let hasJsonResponse = false;
-
-        for (const endpoint of endpoints) {
-          try {
-            const response = await request(app).get(endpoint);
-            const contentType = response.headers['content-type'];
-            
-            if (contentType && contentType.includes('application/json')) {
-              hasJsonResponse = true;
-              break;
-            }
-          } catch (err) {
-            continue;
-          }
-        }
-
-        expect(hasJsonResponse).toBe(true);
-        recordTest('JSON responses', true);
-      } catch (error) {
-        recordTest('JSON responses', false, error);
-        throw error;
-      }
-    });
+    expect(hasUpdate).toBe(true);
   });
 
-  describe('Async Operations Handling', () => {
-    test('API handles async operations correctly', async () => {
-      if (!app) {
-        recordTest('Async operations handling', false, new Error('App not loaded'));
-        return;
-      }
+  test('DELETE endpoint for removing blogs exists', () => {
+    const routeFiles = findRouteFiles('blog', 'post');
+    let hasDelete = false;
 
-      try {
-        // Test that API doesn't crash with async operations
-        const response = await request(app)
-          .get('/api/users')
-          .timeout(5000);
-
-        // If we get a response (any response), async is handled
-        expect(response).toBeDefined();
-        recordTest('Async operations handling', true);
-      } catch (error) {
-        if (error.code === 'ECONNABORTED') {
-          recordTest('Async operations handling', false, new Error('Request timeout - possible async issue'));
-        } else {
-          recordTest('Async operations handling', true); // Other errors are okay
-        }
-        throw error;
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const deletePatterns = [
+        /delete\(['"]\/:\w+/i,
+        /router\.delete\(/i,
+        /\.delete\(['"]\/blogs?\/:\w+/i,
+        /\.delete\(['"]\/posts?\/:\w+/i,
+        /remove/i,
+        /destroy/i
+      ];
+      
+      if (deletePatterns.some(pattern => pattern.test(content))) {
+        hasDelete = true;
+        break;
       }
-    });
+    }
+
+    expect(hasDelete).toBe(true);
   });
 
-  describe('API Error Responses', () => {
-    test('API returns structured error responses', async () => {
-      if (!app) {
-        recordTest('Structured error responses', false, new Error('App not loaded'));
-        return;
-      }
+  test('Comment endpoints exist (GET/POST)', () => {
+    const commentFiles = findRouteFiles('comment');
+    let hasCommentEndpoints = false;
 
-      try {
-        // Try to trigger an error
-        const response = await request(app).get('/api/users/invalid-id-format');
-        
-        if (response.status >= 400) {
-          // Check if error response has structure
-          const hasErrorStructure = 
-            response.body && 
-            (response.body.error || response.body.message || response.body.errors);
-          
-          expect(hasErrorStructure).toBe(true);
-          recordTest('Structured error responses', true);
-        } else {
-          // If no error, that's also acceptable
-          recordTest('Structured error responses', true);
-        }
-      } catch (error) {
-        recordTest('Structured error responses', false, error);
-        throw error;
+    for (const file of commentFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const commentPatterns = [
+        /get\(/i,
+        /post\(/i,
+        /router\./i,
+        /comment/i
+      ];
+      
+      if (commentPatterns.filter(pattern => pattern.test(content)).length >= 2) {
+        hasCommentEndpoints = true;
+        break;
       }
-    });
+    }
+
+    expect(hasCommentEndpoints).toBe(true);
+  });
+
+  test('API uses RESTful URL structure', () => {
+    const routeFiles = findRouteFiles();
+    let usesRestfulUrls = false;
+
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const restfulPatterns = [
+        /['"]\/api\//i,
+        /['"]\/blogs?['"]/i,
+        /['"]\/posts?['"]/i,
+        /['"]\/comments?['"]/i,
+        /['"]\/users?['"]/i,
+        /router\./
+      ];
+      
+      if (restfulPatterns.some(pattern => pattern.test(content))) {
+        usesRestfulUrls = true;
+        break;
+      }
+    }
+
+    expect(usesRestfulUrls).toBe(true);
+  });
+
+  test('Routes are exported properly', () => {
+    const routeFiles = findRouteFiles();
+    let exportsRoutes = false;
+
+    for (const file of routeFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      const exportPatterns = [
+        /module\.exports/,
+        /export\s+default/,
+        /export\s*\{/,
+        /exports\./
+      ];
+      
+      if (exportPatterns.some(pattern => pattern.test(content))) {
+        exportsRoutes = true;
+        break;
+      }
+    }
+
+    expect(exportsRoutes).toBe(true);
   });
 });
 
-// Export results (not needed for Jest execution)
-// module.exports = { testResults };
+// Helper function to find route files
+function findRouteFiles(...keywords) {
+  const backendPath = path.join(process.cwd(), 'grading-folder', 'backend');
+  const routeFiles = [];
+  
+  const searchDirs = [
+    path.join(backendPath, 'routes'),
+    path.join(backendPath, 'src', 'routes')
+  ];
+
+  const defaultKeywords = keywords.length > 0 ? keywords : ['route', 'blog', 'post', 'comment', 'auth'];
+
+  for (const dir of searchDirs) {
+    if (fs.existsSync(dir)) {
+      try {
+        const files = fs.readdirSync(dir, { recursive: true });
+        files.forEach(file => {
+          const filePath = path.join(dir, file);
+          if (fs.statSync(filePath).isFile() && file.match(/\.(js|ts)$/)) {
+            if (keywords.length === 0) {
+              routeFiles.push(filePath);
+            } else {
+              const fileName = file.toLowerCase();
+              if (defaultKeywords.some(keyword => fileName.includes(keyword))) {
+                routeFiles.push(filePath);
+              }
+            }
+          }
+        });
+      } catch (err) {
+        try {
+          const files = fs.readdirSync(dir);
+          files.forEach(file => {
+            const filePath = path.join(dir, file);
+            if (fs.statSync(filePath).isFile() && file.match(/\.(js|ts)$/)) {
+              if (keywords.length === 0) {
+                routeFiles.push(filePath);
+              } else {
+                const fileName = file.toLowerCase();
+                if (defaultKeywords.some(keyword => fileName.includes(keyword))) {
+                  routeFiles.push(filePath);
+                }
+              }
+            }
+          });
+        } catch (e) {
+          // Skip
+        }
+      }
+    }
+  }
+
+  return routeFiles;
+}

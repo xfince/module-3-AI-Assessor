@@ -1,8 +1,8 @@
 {
   "metadata": {
     "version": "1.0",
-    "total_points": 64,
-    "passing_grade": 40,
+    "total_points": 45,
+    "passing_grade": 30,
     "tech_stack": {
       "frontend": "Next.js",
       "backend": "Express",
@@ -17,29 +17,32 @@
   "criteria": [
     {
       "id": "criterion_1",
-      "title": "Project Planning & Problem Definition",
+      "title": "Header & Navigation",
       "max_points": 4,
       "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/README.md",
-        "grading-folder/PLANNING.md",
-        "grading-folder/docs/**/*"
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.3,
+      "gpt_weight": 0.7,
+      "test_files": [
+        "tests/frontend/navigation.test.js"
       ],
-      "gpt_instructions": "Evaluate the clarity and depth of problem definition. Assess if the student clearly identifies a real-world problem with thorough analysis of target users and their needs. Check for detailed feature list, user stories, and well-structured wireframes or sitemap. Look for evidence of strong planning skills and structured thinking. Review documentation files for completeness and quality.",
+      "files_to_analyze": [
+        "grading-folder/frontend/components/**/Header.*",
+        "grading-folder/frontend/components/**/Navbar.*",
+        "grading-folder/frontend/components/**/Navigation.*",
+        "grading-folder/frontend/app/layout.*"
+      ],
+      "gpt_instructions": "Evaluate the header and navigation implementation quality. Check for a clear, visible header with site title or logo. Assess if the navigation bar includes all required links (Home, Blog, Login/Signup, Dashboard). Verify that navigation adjusts dynamically based on authentication state (e.g., showing Logout when logged in, hiding Dashboard when logged out). Evaluate responsive design implementation including hamburger menu or collapsing navigation for mobile devices. Look for proper use of React state or context for authentication-based rendering. Check for accessibility features like ARIA labels and keyboard navigation support.",
       "levels": {
-        "Excellent": "Clearly identifies a real-world problem with thorough analysis of target users and their needs. Includes detailed feature list, user stories, and well-structured wireframes/sitemap demonstrating strong planning skills.",
-        "Good": "Identifies a clear problem with good understanding of users. Features are well-defined with basic wireframes. Minor gaps in planning documentation.",
-        "Fair": "Problem statement is vague or generic. Feature list exists but lacks detail or prioritization. Wireframes are incomplete or unclear.",
-        "Poor": "No clear problem identified or extremely limited planning. Missing wireframes, feature documentation, or evidence of structured thinking."
+        "Excellent": "Clear, professional header with well-designed logo/title. Navigation includes all required links (Home, Blog, Login/Signup, Dashboard) and dynamically adjusts based on authentication state. Fully responsive with smooth hamburger menu or collapsing navigation on mobile. Demonstrates excellent UI/UX practices with accessibility features.",
+        "Good": "Functional header and navigation with all required links present. Authentication-based rendering works correctly. Responsive design implemented with minor visual inconsistencies on some screen sizes. Good overall implementation with small areas for improvement.",
+        "Fair": "Basic header and navigation present but lacks polish. Some required links may be missing or authentication state handling is incomplete. Limited responsiveness or mobile navigation is clunky. Functional but demonstrates gaps in implementation.",
+        "Poor": "Missing or broken header/navigation. Required links are absent, authentication state is not handled, or navigation is non-functional on mobile devices. Demonstrates fundamental misunderstanding of navigation component patterns."
       }
     },
     {
       "id": "criterion_2",
-      "title": "Front-End Implementation (React/Next.js)",
+      "title": "Page Layout & Styling",
       "max_points": 4,
       "weight": 1.0,
       "evaluation_method": "gpt_semantic",
@@ -47,342 +50,255 @@
       "gpt_weight": 1.0,
       "test_files": [],
       "files_to_analyze": [
-        "grading-folder/frontend/components/**/*.tsx",
-        "grading-folder/frontend/components/**/*.jsx",
+        "grading-folder/frontend/app/**/*.tsx",
+        "grading-folder/frontend/app/**/*.jsx",
         "grading-folder/frontend/pages/**/*.tsx",
         "grading-folder/frontend/pages/**/*.jsx",
-        "grading-folder/frontend/app/**/*.tsx",
-        "grading-folder/frontend/app/**/*.jsx"
+        "grading-folder/frontend/styles/**/*.css",
+        "grading-folder/frontend/app/globals.css"
       ],
-      "gpt_instructions": "Assess component architecture quality and organization. Check for proper separation of concerns, component reusability, and clear file structure. Evaluate if components follow React/Next.js best practices. Look for appropriate use of component composition vs. prop drilling. Review state management patterns and whether they're appropriate for the app's complexity. Note any architectural decisions that show advanced understanding or missed opportunities.",
+      "gpt_instructions": "Assess overall page layout quality and styling consistency across the application. Evaluate proper use of modern CSS layout techniques including Flexbox and CSS Grid for creating consistent, well-structured layouts. Check for appropriate use of whitespace, padding, margins, and typography that enhances readability and visual hierarchy. Assess if styling is consistent throughout the application and aligns with a cohesive design system. Verify full responsiveness across desktop (1920px+), tablet (768px-1024px), and mobile (320px-767px) screen sizes. Look for evidence of CSS framework usage (Tailwind, CSS Modules, styled-components) and evaluate if it's used effectively. Note any layout issues, inconsistent spacing, or poor visual hierarchy.",
       "levels": {
-        "Excellent": "Demonstrates mastery of React/Next.js with proper component architecture, state management (useState, useEffect, useContext/Redux), routing, and component reusability. Code is well-organized with clear separation of concerns.",
-        "Good": "Strong React/Next.js implementation with good component structure and state management. Minor issues in organization or missed opportunities for optimization.",
-        "Fair": "Basic React/Next.js functionality present but with structural issues. Limited use of hooks, poor component organization, or excessive prop drilling.",
-        "Poor": "Minimal React/Next.js implementation. Components are poorly structured, state management is absent or broken, or major functionality is missing."
+        "Excellent": "Masterful use of Flexbox and/or CSS Grid creating sophisticated, well-structured layouts. Excellent use of whitespace, padding, margins, and typography demonstrating strong design principles. Styling is highly consistent and aligned with an overall design system. Fully responsive across all device sizes with thoughtful breakpoint implementations. Professional appearance throughout.",
+        "Good": "Good use of modern layout techniques with consistent application structure. Appropriate spacing and typography choices. Styling is generally consistent with minor variations. Responsive design works well across most screen sizes with occasional minor issues. Demonstrates solid understanding of CSS and layout principles.",
+        "Fair": "Basic layout implementation using some Flexbox or Grid but lacks sophistication. Inconsistent whitespace, padding, or margins creating visual imbalance. Styling varies across pages or components. Limited responsiveness with noticeable issues on some screen sizes. Functional but lacks polish and design consistency.",
+        "Poor": "Poor or absent layout structure. Heavy reliance on default styling with minimal custom CSS. Inconsistent or absent whitespace and typography considerations. Non-responsive or severely broken layouts on different screen sizes. Demonstrates minimal understanding of modern CSS layout techniques."
       }
     },
     {
       "id": "criterion_3",
-      "title": "Back-End Architecture (Node.js/Express/NestJS)",
-      "max_points": 4,
+      "title": "Forms & Inputs",
+      "max_points": 5,
       "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/backend/routes/**/*.js",
-        "grading-folder/backend/controllers/**/*.js",
-        "grading-folder/backend/middleware/**/*.js",
-        "grading-folder/backend/server.js",
-        "grading-folder/backend/app.js"
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.5,
+      "gpt_weight": 0.5,
+      "test_files": [
+        "tests/frontend/forms.test.js",
+        "tests/frontend/input-validation.test.js"
       ],
-      "gpt_instructions": "Evaluate server architecture and organization. Check for RESTful API design principles, proper route organization, and middleware usage. Assess if the code follows MVC or similar architectural patterns. Look for proper separation of concerns between routes, controllers, and business logic. Review error handling implementation and async operation management. Note code organization and maintainability.",
+      "files_to_analyze": [
+        "grading-folder/frontend/components/**/LoginForm.*",
+        "grading-folder/frontend/components/**/SignupForm.*",
+        "grading-folder/frontend/pages/**/login.*",
+        "grading-folder/frontend/pages/**/signup.*",
+        "grading-folder/frontend/app/**/login/**/*",
+        "grading-folder/frontend/app/**/signup/**/*"
+      ],
+      "gpt_instructions": "Evaluate form implementation quality and user experience. Verify that both login and signup forms are fully functional with proper form submission handling. Assess input validation implementation including client-side validation for required fields, email format, password strength, etc. Check for clear, helpful error messages that guide users to fix validation issues. Look for disabled buttons or loading indicators during asynchronous form submissions (API calls). Evaluate user feedback mechanisms on success or failure including alerts, toast messages, or inline notifications. Check for proper form state management, error handling, and accessibility features (labels, ARIA attributes). Note any security concerns like password visibility toggles or input sanitization.",
       "levels": {
-        "Excellent": "Implements robust server architecture with RESTful API design, proper route organization, middleware usage, error handling, and follows MVC or similar architectural patterns. Demonstrates understanding of async operations.",
-        "Good": "Good back-end structure with functional APIs and proper routing. Minor issues in error handling, middleware implementation, or architectural consistency.",
-        "Fair": "Basic server functionality with working endpoints but poor organization. Limited error handling, inconsistent API design, or missing middleware.",
-        "Poor": "Minimal or broken back-end implementation. APIs are non-functional, poorly structured, or demonstrate fundamental misunderstanding of server-side concepts."
+        "Excellent": "Both login and signup forms are fully functional with comprehensive input validation. Error messages are clear, specific, and user-friendly. Buttons are properly disabled during async operations with smooth loading indicators. Excellent user feedback via toast messages or alerts for both success and error states. Forms include accessibility features and security best practices like password visibility toggles.",
+        "Good": "Functional login and signup forms with good validation implementation. Error messages are present and generally helpful. Loading states are handled with some form of visual feedback. User receives appropriate notifications on form submission. Minor improvements possible in validation specificity or feedback mechanisms.",
+        "Fair": "Basic login and signup forms function but with limited validation. Error messages may be generic or unclear. Loading states may be missing or inconsistent. User feedback is minimal or poorly implemented. Forms work but lack polish and comprehensive error handling.",
+        "Poor": "Forms are broken, missing, or non-functional. No input validation present. No error messages or user feedback. No loading states during async operations. Forms submit without proper handling or demonstrate fundamental misunderstanding of form management in React."
       }
     },
     {
       "id": "criterion_4",
-      "title": "Database Design & Integration",
-      "max_points": 4,
+      "title": "Reusability & Components",
+      "max_points": 3,
       "weight": 1.0,
       "evaluation_method": "gpt_semantic",
       "unit_test_weight": 0,
       "gpt_weight": 1.0,
       "test_files": [],
       "files_to_analyze": [
-        "grading-folder/backend/models/**/*.js",
-        "grading-folder/backend/database/**/*.js",
-        "grading-folder/backend/config/db.js"
+        "grading-folder/frontend/components/**/*",
+        "grading-folder/frontend/app/**/*",
+        "grading-folder/frontend/pages/**/*"
       ],
-      "gpt_instructions": "Assess database schema design quality. Check for proper data modeling with appropriate relationships (one-to-many, many-to-many), data validation, and indexes where needed. Evaluate if the schema is normalized appropriately and handles edge cases. Look for efficient query patterns and proper use of Mongoose schemas/methods. Review data integrity measures and validation logic.",
+      "gpt_instructions": "Assess component architecture, reusability, and code organization. Evaluate if the student has created reusable shared components such as buttons, cards, input fields, and navigation components that are used consistently throughout the application. Check for a logical, well-organized folder structure (e.g., components/, pages/, utils/, hooks/) that demonstrates understanding of proper project organization. Look for evidence of DRY (Don't Repeat Yourself) principles - components should be extracted and reused rather than duplicated. Assess if the code avoids unnecessary inline styles or repetitive JSX. Evaluate prop interfaces and component composition patterns. Note examples of particularly well-designed reusable components or missed opportunities for component extraction.",
       "levels": {
-        "Excellent": "Excellent database schema design with proper relationships, data validation, and efficient queries. Successfully integrates MongoDB/MySQL with Mongoose/ORM. Implements data integrity and handles edge cases.",
-        "Good": "Good database structure with functional CRUD operations. Minor inefficiencies in schema design or query optimization. Most data operations work correctly.",
-        "Fair": "Basic database connection with simple operations. Schema lacks proper relationships or validation. Some CRUD operations may be incomplete or inefficient.",
-        "Poor": "Poor or missing database integration. Schema is poorly designed, queries fail frequently, or no meaningful data persistence exists."
+        "Excellent": "Demonstrates excellent component architecture with highly reusable shared components (buttons, cards, inputs, navbars) used consistently throughout the application. Logical, well-organized folder structure that clearly separates concerns. Strictly follows DRY principles with minimal code duplication. Components are well-designed with clear prop interfaces and appropriate composition patterns. No unnecessary inline styles or repetitive JSX.",
+        "Good": "Good component structure with several reusable components implemented. Logical folder organization with clear separation of concerns. Generally follows DRY principles with some minor duplication. Components are functional and mostly well-designed with some opportunities for better reusability. Limited use of inline styles or repetitive code.",
+        "Fair": "Basic component structure with limited reusability. Some shared components exist but many opportunities for extraction are missed. Folder structure is present but may be inconsistent or unclear. Noticeable code duplication and repetitive JSX patterns. Heavy use of inline styles or lack of component abstraction. Functional but lacks architectural maturity.",
+        "Poor": "Poor or absent component architecture. Little to no component reusability with extensive code duplication. Disorganized folder structure with unclear separation of concerns. Heavy reliance on inline styles and repetitive JSX throughout. Demonstrates fundamental misunderstanding of component-based architecture and React best practices."
       }
     },
     {
       "id": "criterion_5",
-      "title": "Authentication & Authorization",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/backend/middleware/auth.js",
-        "grading-folder/backend/controllers/authController.js",
-        "grading-folder/backend/routes/auth.js"
-      ],
-      "gpt_instructions": "Review authentication implementation quality and security. Check that passwords are properly hashed (not plain text), JWT tokens are implemented correctly, and protected routes are secured. Assess role-based access control if applicable. Look for secure session management and proper token storage practices. Note any security best practices followed or security vulnerabilities present.",
-      "levels": {
-        "Excellent": "Implements secure authentication system with proper password hashing (bcrypt), JWT tokens, protected routes, and role-based access control where appropriate. Sessions are managed securely.",
-        "Good": "Functional authentication with password hashing and basic route protection. Minor security gaps or incomplete session management.",
-        "Fair": "Basic authentication exists but with security concerns. May lack proper password hashing, token management, or route protection.",
-        "Poor": "Authentication is absent, broken, or fundamentally insecure (storing plain text passwords, no route protection, etc.)."
-      }
-    },
-    {
-      "id": "criterion_6",
-      "title": "Front-End/Back-End Integration",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/frontend/services/**/*.js",
-        "grading-folder/frontend/api/**/*.js",
-        "grading-folder/frontend/utils/api.js"
-      ],
-      "gpt_instructions": "Evaluate the quality of API integration code. Check for proper error handling in API calls, appropriate loading states, and proper HTTP method usage. Look for organized API service layers vs. scattered fetch calls. Assess error handling patterns and user feedback mechanisms.",
-      "levels": {
-        "Excellent": "Seamless communication between client and server using Axios/Fetch with proper error handling, loading states, and data synchronization. Demonstrates understanding of async data flow and HTTP methods.",
-        "Good": "Good integration with functional data flow. Minor issues in error handling, loading states, or response processing.",
-        "Fair": "Basic integration working but with noticeable issues. Limited error handling, inconsistent data updates, or poor user feedback during operations.",
-        "Poor": "Poor or broken integration. API calls fail frequently, data doesn't sync properly, or fundamental communication issues exist."
-      }
-    },
-    {
-      "id": "criterion_7",
-      "title": "UI/UX Design & Responsiveness",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/frontend/components/**/*.tsx",
-        "grading-folder/frontend/components/**/*.jsx",
-        "grading-folder/frontend/styles/**/*.css",
-        "grading-folder/frontend/app/globals.css"
-      ],
-      "gpt_instructions": "Assess overall UI/UX quality and design consistency. Evaluate visual appeal, modern design principles, color scheme consistency, typography choices, and spacing. Check for evidence of responsive design implementation (Tailwind classes, CSS media queries, flexbox/grid usage). Review component styling for consistency and reusability. Look for intuitive navigation patterns and user-friendly interfaces. Note if the design appears polished and professional or basic/unrefined.",
-      "levels": {
-        "Excellent": "Exceptional user interface with modern design principles, consistent styling (CSS/Tailwind/styled-components), intuitive navigation, and fully responsive across devices. Demonstrates attention to user experience.",
-        "Good": "Good UI design with responsive layouts and consistent styling. Minor inconsistencies in design or responsiveness on some screen sizes.",
-        "Fair": "Basic functional interface but lacks polish. Limited responsiveness, inconsistent styling, or poor user experience in some areas.",
-        "Poor": "Poor visual design, non-responsive layouts, or interface is difficult to use. Demonstrates minimal application of CSS/styling knowledge."
-      }
-    },
-    {
-      "id": "criterion_8",
-      "title": "Code Quality & Organization",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/frontend/**/*.tsx",
-        "grading-folder/frontend/**/*.jsx",
-        "grading-folder/frontend/**/*.js",
-        "grading-folder/backend/**/*.js"
-      ],
-      "gpt_instructions": "Conduct a comprehensive code quality review. Evaluate naming conventions (variables, functions, components), file organization and structure, code reusability, and DRY principles. Look for code duplication, magic numbers, and code smells. Assess comment quality and code documentation. Check for consistent coding style, proper indentation, and readable code. Note if functions are appropriately sized and have single responsibilities. Identify examples of particularly good or poor code quality.",
-      "levels": {
-        "Excellent": "Excellent code structure with meaningful naming conventions, proper file organization, reusable components/functions, minimal code duplication, and comprehensive comments. Follows best practices throughout.",
-        "Good": "Good code organization with clear structure. Minor issues in naming, some code duplication, or inconsistent patterns. Generally follows best practices.",
-        "Fair": "Basic code organization but with structural issues. Inconsistent naming, significant code duplication, poor file structure, or limited comments.",
-        "Poor": "Poor code quality with disorganized files, unclear naming, excessive duplication, or spaghetti code. Demonstrates lack of understanding of clean code principles."
-      }
-    },
-    {
-      "id": "criterion_9",
-      "title": "TypeScript Implementation (if applicable)",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "hybrid",
-      "unit_test_weight": 0.5,
-      "gpt_weight": 0.5,
-      "test_files": [
-        "tests/typescript/type-checking.test.js",
-        "tests/typescript/compilation.test.js"
-      ],
-      "files_to_analyze": [
-        "grading-folder/frontend/**/*.tsx",
-        "grading-folder/frontend/**/*.ts",
-        "grading-folder/backend/**/*.ts"
-      ],
-      "gpt_instructions": "If the project uses TypeScript, evaluate the quality of type implementation. Check for proper type annotations on functions, components, and variables. Look for custom interfaces and types. Assess use of 'any' type (should be minimal). Review type guards, generics, and advanced TypeScript features if present. If the project does NOT use TypeScript, mark this criterion as N/A or evaluate based on JavaScript code quality instead.",
-      "special_note": "If project does not use TypeScript (.tsx/.ts files), this criterion should be marked as N/A or points redistributed",
-      "levels": {
-        "Excellent": "Comprehensive TypeScript usage with proper type annotations, interfaces, type guards, and generics. Demonstrates strong understanding of static typing benefits. No 'any' types except where absolutely necessary.",
-        "Good": "Good TypeScript implementation with proper typing on most components and functions. Minor use of 'any' types or missing type definitions in some areas.",
-        "Fair": "Basic TypeScript usage but relies heavily on 'any' types or lacks proper interfaces. Type safety benefits are not fully realized.",
-        "Poor": "Minimal TypeScript implementation or project uses JavaScript without demonstrating TypeScript learning."
-      }
-    },
-    {
-      "id": "criterion_10",
-      "title": "Git Version Control",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "unit_test",
-      "unit_test_weight": 1.0,
-      "gpt_weight": 0,
-      "test_files": [
-        "tests/git/commit-history.test.js"
-      ],
-      "files_to_analyze": [],
-      "git_analysis": true,
-      "gpt_instructions": "This criterion is evaluated through git command analysis.",
-      "levels": {
-        "Excellent": "Consistent, meaningful commit history throughout development process. Clear commit messages following conventions. Demonstrates understanding of branching, merging, and proper version control workflow.",
-        "Good": "Regular commits with generally clear messages. Good version control practices with minor inconsistencies.",
-        "Fair": "Infrequent commits or unclear commit messages. Version control used but demonstrates limited understanding of proper Git workflow.",
-        "Poor": "Minimal commit history (few large commits), unclear messages, or no evidence of proper version control usage throughout development."
-      }
-    },
-    {
-      "id": "criterion_11",
-      "title": "Testing & Debugging",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "hybrid",
-      "unit_test_weight": 0.5,
-      "gpt_weight": 0.5,
-      "test_files": [
-        "tests/student-tests/test-existence.test.js",
-        "tests/student-tests/console-errors.test.js"
-      ],
-      "files_to_analyze": [
-        "grading-folder/frontend/**/*.test.js",
-        "grading-folder/frontend/**/*.spec.js",
-        "grading-folder/backend/**/*.test.js",
-        "grading-folder/backend/**/*.spec.js"
-      ],
-      "gpt_instructions": "Evaluate if the student has written their own tests. Check for test file existence, test quality, and coverage of critical functionality. Assess if tests are meaningful (not just placeholder tests). Review test organization and naming. Check if the application runs without console errors. Note the quality and comprehensiveness of their testing approach.",
-      "levels": {
-        "Excellent": "Implements unit tests (Jest) or E2E tests (Playwright) for critical functionality. Application is thoroughly tested with minimal bugs. Console is clean without errors.",
-        "Good": "Application is well-tested manually with few bugs. May lack automated tests but demonstrates thorough debugging and quality assurance.",
-        "Fair": "Basic testing performed but notable bugs remain. Console shows some errors. Limited evidence of systematic testing approach.",
-        "Poor": "Application has significant bugs affecting core functionality. Minimal testing performed. Console shows multiple errors."
-      }
-    },
-    {
-      "id": "criterion_12",
-      "title": "Advanced Features & Innovation",
-      "max_points": 4,
-      "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "grading-folder/frontend/**/*",
-        "grading-folder/backend/**/*"
-      ],
-      "gpt_instructions": "Identify and evaluate advanced features beyond basic CRUD operations. Look for: real-time updates (WebSockets, Socket.io), file upload functionality, third-party API integrations, payment processing, email notifications, search functionality, data visualization, advanced state management, caching strategies, or other sophisticated features. Assess the complexity and implementation quality of these features. Consider if features add genuine value or are just 'feature bloat'.",
-      "levels": {
-        "Excellent": "Goes beyond basic requirements with advanced features like real-time updates (WebSockets), file uploads, third-party API integration, payment processing, email notifications, or other sophisticated functionality.",
-        "Good": "Includes some advanced features beyond core requirements. Demonstrates initiative to learn and implement new concepts.",
-        "Fair": "Meets basic requirements but includes minimal advanced features. Limited exploration beyond course material.",
-        "Poor": "Only implements basic CRUD operations. No attempt to include advanced features or demonstrate independent learning."
-      }
-    },
-    {
-      "id": "criterion_13",
-      "title": "Security Best Practices",
+      "title": "Blog & Chatbot UI",
       "max_points": 4,
       "weight": 1.0,
       "evaluation_method": "hybrid",
       "unit_test_weight": 0.4,
       "gpt_weight": 0.6,
       "test_files": [
-        "tests/security/env-variables.test.js",
-        "tests/security/sql-injection.test.js",
-        "tests/security/sensitive-data.test.js"
+        "tests/frontend/blog-display.test.js",
+        "tests/frontend/chatbot-ui.test.js"
       ],
       "files_to_analyze": [
-        "grading-folder/backend/**/*.js",
-        "grading-folder/frontend/**/*.js"
+        "grading-folder/frontend/components/**/BlogCard.*",
+        "grading-folder/frontend/components/**/BlogList.*",
+        "grading-folder/frontend/components/**/BlogDetail.*",
+        "grading-folder/frontend/components/**/Comment.*",
+        "grading-folder/frontend/components/**/Chatbot.*",
+        "grading-folder/frontend/pages/**/blog/**/*",
+        "grading-folder/frontend/app/**/blog/**/*"
       ],
-      "gpt_instructions": "Conduct a security review of the codebase. Check for input validation and sanitization, protection against SQL/NoSQL injection, XSS protection measures, CORS configuration, proper use of environment variables for sensitive data, secure HTTP headers, and avoidance of sensitive data exposure in client-side code. Look for security packages usage (helmet, express-validator, etc.). Identify any security vulnerabilities or poor practices.",
+      "gpt_instructions": "Evaluate the blog display and chatbot UI implementation. Check that the blog list view displays comprehensive summary information including blog title, author name, publication date, and optionally excerpt or thumbnail. Verify that clicking on a blog card navigates to a detail page showing the full blog content with proper formatting. Assess if comments are displayed on the blog detail page with author names and timestamps. Evaluate the chatbot UI design - it should be styled as an accessible widget or panel, preferably with a toggle button to show/hide. Look for professional styling, good UX patterns (scrollable chat history, input field, send button), and proper integration with the blog pages. Note if the chatbot is AI-powered or uses predefined responses. Assess overall visual consistency and user experience.",
       "levels": {
-        "Excellent": "Demonstrates strong security awareness with input validation, SQL injection/NoSQL injection prevention, XSS protection, CORS configuration, environment variables for sensitive data, and secure HTTP headers.",
-        "Good": "Good security practices with most vulnerabilities addressed. Minor gaps in validation or configuration.",
-        "Fair": "Basic security measures but with notable vulnerabilities. May expose sensitive data, lack input validation, or have weak security configurations.",
-        "Poor": "Poor security practices. Sensitive data exposed, no input validation, or demonstrates fundamental security misunderstanding."
+        "Excellent": "Blog list displays comprehensive, well-formatted summary information (title, author, date, excerpt/thumbnail). Blog detail page shows full content with excellent formatting and readability. Comments section is well-designed with proper display of author names and timestamps. Chatbot UI is professionally styled as an elegant widget or panel with toggle functionality, scrollable history, and intuitive interaction patterns. All UI elements demonstrate excellent design and user experience.",
+        "Good": "Blog list shows required information (title, author, date) with good formatting. Blog detail page displays full content clearly. Comments are shown on detail pages with appropriate information. Chatbot UI is present as a widget/panel with functional design. Minor improvements possible in visual polish, formatting, or user interaction patterns.",
+        "Fair": "Basic blog list with minimal information displayed. Blog detail page shows content but may lack formatting or visual appeal. Comments display is basic or incomplete. Chatbot UI is present but poorly styled or awkwardly integrated. Functional but lacks design sophistication and polish.",
+        "Poor": "Blog list is missing, broken, or displays insufficient information. Blog detail page is non-functional or missing. Comments are absent or not displayed. Chatbot UI is missing, non-functional, or severely poorly designed. Demonstrates fundamental gaps in UI implementation."
       }
     },
     {
-      "id": "criterion_14",
-      "title": "Performance & Optimization",
+      "id": "criterion_6",
+      "title": "User Authentication (Backend)",
       "max_points": 4,
+      "weight": 1.0,
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.6,
+      "gpt_weight": 0.4,
+      "test_files": [
+        "tests/backend/auth.test.js",
+        "tests/security/password-hashing.test.js",
+        "tests/backend/jwt.test.js"
+      ],
+      "files_to_analyze": [
+        "grading-folder/backend/controllers/**/authController.*",
+        "grading-folder/backend/routes/**/auth.*",
+        "grading-folder/backend/middleware/**/auth.*",
+        "grading-folder/backend/models/**/User.*"
+      ],
+      "gpt_instructions": "Conduct a thorough review of authentication and security implementation. Verify that signup and login endpoints are implemented using JWT (JSON Web Tokens) for stateless authentication. Check that passwords are properly hashed using bcrypt (not stored in plain text) with appropriate salt rounds (10+). Assess if authentication middleware is implemented to protect private routes by verifying JWT tokens. Evaluate if logout functionality properly clears tokens on the client side (the backend should not maintain session state with JWT). Look for proper token expiration settings and refresh token implementation if applicable. Check for security best practices including HTTP-only cookies for token storage, secure password validation requirements, and protection against brute force attacks. Note any security vulnerabilities or missing authentication components.",
+      "levels": {
+        "Excellent": "Secure, production-ready authentication system implemented with JWT tokens. Passwords are properly hashed using bcrypt with appropriate salt rounds (10+). Robust authentication middleware protects all private routes with proper token verification. Logout functionality correctly clears tokens. Implements additional security measures like HTTP-only cookies, token expiration, password requirements, and potentially refresh tokens. Demonstrates strong understanding of authentication security.",
+        "Good": "Functional authentication system using JWT with proper signup and login endpoints. Passwords are hashed with bcrypt. Authentication middleware protects most private routes. Logout clears tokens appropriately. Minor security improvements possible but core authentication is solid and secure.",
+        "Fair": "Basic authentication implemented with JWT but with security concerns. Password hashing may be inconsistent or use weak configuration. Authentication middleware exists but may not protect all routes or have implementation gaps. Logout functionality may be incomplete. Demonstrates partial understanding with notable security gaps.",
+        "Poor": "Authentication is broken, absent, or fundamentally insecure. Passwords may be stored in plain text or poorly hashed. No proper authentication middleware. JWT implementation is incorrect or missing. No logout functionality. Demonstrates critical security vulnerabilities and lack of understanding of authentication fundamentals."
+      }
+    },
+    {
+      "id": "criterion_7",
+      "title": "API Design & Routing",
+      "max_points": 5,
       "weight": 1.0,
       "evaluation_method": "hybrid",
       "unit_test_weight": 0.5,
       "gpt_weight": 0.5,
       "test_files": [
-        "tests/performance/load-time.test.js",
-        "tests/performance/query-efficiency.test.js"
+        "tests/backend/api-endpoints.test.js",
+        "tests/backend/routing.test.js",
+        "tests/backend/http-methods.test.js"
       ],
       "files_to_analyze": [
-        "grading-folder/frontend/**/*",
-        "grading-folder/backend/**/*"
+        "grading-folder/backend/routes/**/*",
+        "grading-folder/backend/controllers/**/*",
+        "grading-folder/backend/server.*",
+        "grading-folder/backend/app.*"
       ],
-      "gpt_instructions": "Evaluate performance optimization efforts. Look for: optimized images (Next.js Image component), efficient database queries (proper indexing, avoiding N+1 queries), lazy loading implementation, code splitting, memoization (useMemo, useCallback), efficient re-rendering patterns, and bundle size considerations. Check for unnecessary re-renders in React components. Assess if performance best practices are followed.",
+      "gpt_instructions": "Evaluate API architecture, design quality, and adherence to RESTful principles. Check for proper RESTful API structure with appropriate endpoints (e.g., GET /api/blogs, POST /api/blogs, GET /api/blogs/:id, PUT /api/blogs/:id, DELETE /api/blogs/:id). Verify correct use of HTTP methods (GET for retrieval, POST for creation, PUT/PATCH for updates, DELETE for deletion) and status codes (200 for success, 201 for creation, 400 for bad requests, 401 for unauthorized, 404 for not found, 500 for server errors). Assess if Mongoose models are well-defined with proper schemas, validation, and relationships. Evaluate route organization - routes should be modular and separated by resource (authRoutes, blogRoutes, commentRoutes). Check for JWT token validation on protected endpoints via authentication middleware. Review overall code organization, separation of concerns (routes vs controllers vs models), error handling patterns, and API documentation if present.",
       "levels": {
-        "Excellent": "Application loads quickly with optimized images, efficient queries, lazy loading where appropriate, and minimal unnecessary re-renders. Demonstrates understanding of performance best practices.",
-        "Good": "Good performance with minor optimization opportunities. Application runs smoothly with acceptable load times.",
-        "Fair": "Noticeable performance issues such as slow load times, inefficient queries, or excessive re-renders. Limited optimization applied.",
-        "Poor": "Poor performance with significant lag, inefficient database queries, or application feels sluggish. No evidence of performance consideration."
+        "Excellent": "Excellent RESTful API design with properly structured endpoints following REST conventions. Correct use of all HTTP methods and comprehensive status codes for various scenarios. Well-defined Mongoose models with proper schemas, validation rules, and relationships. Highly modular route structure cleanly separated by resource. JWT validation correctly implemented on all protected endpoints. Clear separation of concerns with routes, controllers, and models. Professional-grade API architecture.",
+        "Good": "Good RESTful API structure with appropriate endpoints. Correct use of primary HTTP methods and status codes. Well-defined Mongoose models with good validation. Modular route organization by resource. JWT validation implemented on protected routes. Minor inconsistencies in API design or organization but overall solid implementation.",
+        "Fair": "Basic API functionality with working endpoints but inconsistent RESTful design. Limited use of proper HTTP methods or status codes. Mongoose models exist but may lack validation or proper relationships. Route organization is present but may be unclear or inconsistently structured. JWT validation may be incomplete or inconsistently applied. Functional but demonstrates gaps in API design understanding.",
+        "Poor": "Poor or broken API implementation. Non-RESTful design with unclear endpoints. Incorrect or missing HTTP methods and status codes. Poorly defined or missing Mongoose models. Disorganized routes with no clear structure. No JWT validation or broken authentication. Demonstrates fundamental misunderstanding of API design and backend architecture."
       }
     },
     {
-      "id": "criterion_15",
-      "title": "Documentation & README",
+      "id": "criterion_8",
+      "title": "Data Validation & Error Handling",
+      "max_points": 3,
+      "weight": 1.0,
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.5,
+      "gpt_weight": 0.5,
+      "test_files": [
+        "tests/backend/validation.test.js",
+        "tests/backend/error-handling.test.js"
+      ],
+      "files_to_analyze": [
+        "grading-folder/backend/controllers/**/*",
+        "grading-folder/backend/middleware/**/*",
+        "grading-folder/backend/models/**/*",
+        "grading-folder/backend/utils/validation.*"
+      ],
+      "gpt_instructions": "Assess data validation and error handling implementation quality. Check for comprehensive server-side validation of required fields, data types, string lengths, email formats, and other constraints. Validation should occur both in Mongoose schemas and in route handlers/controllers. Evaluate error response quality - responses should be user-friendly, structured consistently (e.g., { \"error\": \"Title is required\" }), and provide actionable information without exposing sensitive system details. Check for proper handling of async errors using try-catch blocks or error handling middleware. Assess if the application gracefully handles unexpected errors, database connection failures, and invalid inputs. Look for validation libraries usage (express-validator, Joi) and centralized error handling middleware. Note if error responses include appropriate HTTP status codes.",
+      "levels": {
+        "Excellent": "Comprehensive server-side validation for all inputs including required fields, data types, formats, and business logic constraints. Validation implemented both in Mongoose schemas and controllers. Error responses are consistently structured, user-friendly, and informative without exposing sensitive details. Graceful handling of all error scenarios including async errors, database failures, and edge cases. Uses validation libraries (express-validator/Joi) and centralized error handling middleware. Proper HTTP status codes for all error types.",
+        "Good": "Good server-side validation covering most inputs and scenarios. Error responses are generally consistent and user-friendly. Proper handling of common error scenarios with try-catch blocks. Appropriate HTTP status codes used. Minor gaps in validation coverage or error handling edge cases but overall solid implementation.",
+        "Fair": "Basic validation present but incomplete or inconsistent. Some required fields may lack validation or data type checking is limited. Error responses may be generic, inconsistent, or poorly structured. Limited error handling with some unhandled cases. Some errors may result in server crashes or expose sensitive information. Functional but with notable gaps.",
+        "Poor": "Missing or severely inadequate validation. No server-side validation for inputs or only minimal checks. Error responses are absent, unclear, or expose sensitive system information. Poor or no error handling resulting in application crashes or unhandled promise rejections. Demonstrates fundamental lack of understanding of validation and error handling importance."
+      }
+    },
+    {
+      "id": "criterion_9",
+      "title": "Frontend–Backend Integration",
       "max_points": 4,
       "weight": 1.0,
-      "evaluation_method": "gpt_semantic",
-      "unit_test_weight": 0,
-      "gpt_weight": 1.0,
-      "test_files": [],
-      "files_to_analyze": [
-        "README.md",
-        "grading-folder/README.md",
-        "grading-folder/docs/**/*"
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.4,
+      "gpt_weight": 0.6,
+      "test_files": [
+        "tests/integration/api-calls.test.js",
+        "tests/integration/data-flow.test.js",
+        "tests/frontend/api-integration.test.js"
       ],
-      "gpt_instructions": "Evaluate documentation quality and completeness. Check README for: clear project description, comprehensive setup instructions, environment variables template/list, technology stack explanation, features list, usage instructions, and screenshots or demo links. Assess code comments for helpfulness and clarity. Look for API documentation if applicable. Evaluate overall documentation professionalism and usefulness for someone trying to run/understand the project.",
+      "files_to_analyze": [
+        "grading-folder/frontend/services/**/*",
+        "grading-folder/frontend/api/**/*",
+        "grading-folder/frontend/lib/api.*",
+        "grading-folder/frontend/utils/api.*"
+      ],
+      "gpt_instructions": "Evaluate the quality and robustness of frontend-backend integration. Verify that the frontend successfully fetches and displays blog data from the backend API with proper data transformation if needed. Check that authentication tokens are stored securely using localStorage, sessionStorage, or HTTP-only cookies and are included in API requests via Authorization headers. Assess if create, edit, and delete blog operations function correctly with proper optimistic updates or state synchronization. Verify that comments can be submitted to the backend and are displayed on blog detail pages. Evaluate API integration code organization - look for centralized API service layers or utilities rather than scattered fetch calls. Check for proper error handling in API calls with user-friendly error messages. Assess loading state management during async operations. Look for proper HTTP client usage (axios, fetch) with interceptors for token injection and error handling.",
       "levels": {
-        "Excellent": "Comprehensive README with project description, setup instructions, environment variables template, tech stack explanation, features list, and screenshots/demo. Code includes helpful comments.",
-        "Good": "Good README with clear setup instructions and project overview. Minor missing details or limited code documentation.",
-        "Fair": "Basic README with minimal information. Setup instructions incomplete or unclear. Limited code documentation.",
-        "Poor": "Missing or extremely limited README. No setup instructions or project documentation."
+        "Excellent": "Seamless frontend-backend integration with all data flows working correctly. Frontend successfully fetches and displays blog data with proper error handling. Authentication tokens are stored securely and automatically included in requests via interceptors or centralized configuration. All CRUD operations (create, edit, delete blogs, submit comments) function flawlessly with proper state synchronization. Well-organized API service layer with centralized fetch logic. Comprehensive error handling and loading states. Demonstrates excellent understanding of async data flow and HTTP communication.",
+        "Good": "Good frontend-backend integration with functional data flows. Blog data fetches and displays correctly. Authentication tokens are stored and used properly in requests. CRUD operations work with minor issues in state updates or error handling. API integration code is reasonably organized. Good error handling and loading states for most operations. Solid implementation with minor improvements possible.",
+        "Fair": "Basic integration with some data flows working. Frontend can fetch blog data but may have issues with consistency or error handling. Token storage may be insecure or token usage in requests may be inconsistent. Some CRUD operations work while others may be broken or incomplete. Limited API code organization with scattered fetch calls. Minimal error handling or loading states. Functional but demonstrates gaps in integration quality.",
+        "Poor": "Poor or broken frontend-backend integration. API calls fail frequently or inconsistently. Data doesn't display or sync properly between frontend and backend. Authentication tokens are not properly stored or used in requests. CRUD operations are largely non-functional. No organized API service layer. No error handling or loading states. Demonstrates fundamental misunderstanding of frontend-backend communication patterns."
       }
     },
     {
-      "id": "criterion_16",
-      "title": "Deployment & Production Readiness",
-      "max_points": 4,
+      "id": "criterion_10",
+      "title": "Deployment",
+      "max_points": 5,
       "weight": 1.0,
       "evaluation_method": "unit_test",
       "unit_test_weight": 1.0,
       "gpt_weight": 0,
       "test_files": [
         "tests/deployment/url-accessibility.test.js",
-        "tests/deployment/functionality.test.js"
+        "tests/deployment/functionality.test.js",
+        "tests/deployment/environment-config.test.js"
       ],
       "files_to_analyze": [],
       "deployment_url_file": "DEPLOYMENT_URL.txt",
-      "gpt_instructions": "This criterion is evaluated by testing the deployed application URL.",
+      "gpt_instructions": "This criterion is evaluated by testing the deployed application URLs and functionality. Tests will verify that the frontend is accessible on Vercel/Netlify, backend is accessible on Render/Railway, MongoDB Atlas connection is working, environment variables are properly configured, and all core features function in production.",
       "levels": {
-        "Excellent": "Application is successfully deployed to production platform (Netlify, Vercel, Heroku, Render, etc.) with proper environment configuration. Live demo is fully functional and accessible.",
-        "Good": "Application is deployed with minor configuration issues or limited production optimization. Live demo mostly functional.",
-        "Fair": "Deployment attempted but with significant issues. Live demo may have broken features or deployment is incomplete.",
-        "Poor": "Application not deployed or deployment is completely non-functional. No live demo available for testing."
+        "Excellent": "Application is successfully deployed to production with frontend on Vercel/Netlify and backend on Render/Railway/Heroku. MongoDB Atlas is properly connected with secure connection string. All environment variables are correctly configured using .env files and platform environment settings. Deployment URLs are fully functional and accessible. All core features work correctly in production environment. Demonstrates complete understanding of deployment pipeline and production configuration.",
+        "Good": "Application is deployed with frontend and backend accessible. Database connection works in production. Most environment variables are configured correctly. Live demo is functional with minor issues or configuration improvements needed. Core features work in production with occasional glitches.",
+        "Fair": "Deployment attempted with partial success. Either frontend or backend may be inaccessible or not properly configured. Database connection may be intermittent. Environment variables may be missing or incorrectly configured. Live demo has significant functionality issues. Demonstrates deployment attempt but with notable configuration problems.",
+        "Poor": "Application is not deployed or deployment is completely non-functional. URLs are inaccessible or return errors. Database is not connected in production. Environment variables are not configured. No working live demo available. Demonstrates lack of deployment knowledge or incomplete deployment process."
+      }
+    },
+    {
+      "id": "criterion_11",
+      "title": "Documentation & Git",
+      "max_points": 4,
+      "weight": 1.0,
+      "evaluation_method": "hybrid",
+      "unit_test_weight": 0.4,
+      "gpt_weight": 0.6,
+      "test_files": [
+        "tests/git/commit-history.test.js",
+        "tests/documentation/readme-completeness.test.js"
+      ],
+      "files_to_analyze": [
+        "README.md",
+        "grading-folder/README.md",
+        "grading-folder/.env.example",
+        "grading-folder/docs/**/*"
+      ],
+      "git_analysis": true,
+      "gpt_instructions": "Evaluate documentation quality and Git version control practices. Check README.md for comprehensive project explanation including: clear project description and purpose, step-by-step setup instructions, detailed explanation of technologies used in the tech stack, list of features implemented, usage instructions or user guide, and screenshots or demo links. Assess if .env.example file exists with all required environment variables documented (DATABASE_URL, JWT_SECRET, API_URL, etc.). Review Git commit history for consistency, meaningful commit messages following conventions (e.g., 'feat:', 'fix:', 'docs:'), and evidence of regular commits throughout development (not just a few large commits at the end). Check if commit messages are descriptive and help understand the development process. Look for proper use of .gitignore to exclude node_modules, .env files, and build artifacts. Evaluate overall documentation professionalism and usefulness.",
+      "levels": {
+        "Excellent": "Comprehensive, professional README with clear project description, detailed setup instructions, complete tech stack explanation, features list, usage guide, and screenshots/demo links. .env.example includes all required variables with helpful comments. Consistent, meaningful Git commit history throughout development with clear commit messages following conventions. Regular commits demonstrating incremental development. Proper .gitignore usage. Documentation is thorough and enables anyone to understand and run the project.",
+        "Good": "Good README with clear setup instructions and project overview. Most important information is present. .env.example exists with required variables. Regular Git commits with generally clear messages. Good version control practices with minor areas for improvement. Documentation is functional and helpful.",
+        "Fair": "Basic README with minimal information. Setup instructions may be incomplete or unclear. .env.example may be missing or incomplete. Git commits are infrequent or messages are unclear/generic. Limited documentation quality. Functional but demonstrates gaps in documentation and version control best practices.",
+        "Poor": "Missing or extremely limited README with no meaningful setup instructions or project information. No .env.example file. Minimal Git commit history with few large commits and unclear messages, or no evidence of proper version control usage throughout development. Poor .gitignore configuration. Demonstrates lack of understanding of documentation and version control importance."
       }
     }
   ],
@@ -395,15 +311,15 @@
     "decimal_explanation": "Scores can include decimals (e.g., 2.5, 3.7) when performance falls between two levels"
   },
   "grade_scale": {
-    "A": {"min": 57.6, "max": 64},
-    "A-": {"min": 54.4, "max": 57.5},
-    "B+": {"min": 51.2, "max": 54.3},
-    "B": {"min": 48, "max": 51.1},
-    "B-": {"min": 44.8, "max": 47.9},
-    "C+": {"min": 41.6, "max": 44.7},
-    "C": {"min": 38.4, "max": 41.5},
-    "C-": {"min": 35.2, "max": 38.3},
-    "D": {"min": 32, "max": 35.1},
-    "F": {"min": 0, "max": 31.9}
+    "A": {"min": 40.5, "max": 45},
+    "A-": {"min": 38.25, "max": 40.4},
+    "B+": {"min": 36, "max": 38.24},
+    "B": {"min": 33.75, "max": 35.9},
+    "B-": {"min": 31.5, "max": 33.74},
+    "C+": {"min": 29.25, "max": 31.49},
+    "C": {"min": 27, "max": 29.24},
+    "C-": {"min": 24.75, "max": 26.9},
+    "D": {"min": 22.5, "max": 24.74},
+    "F": {"min": 0, "max": 22.49}
   }
 }
